@@ -114,39 +114,58 @@ never touches C1.
 
 Amounts are integer minor units. EUR and GBP are never added together.
 
-## Task 5: failure, repair and rerun
+## Notes per question
 
-Copy the landing files into two new schemas, `bdcc_g_clean` and `bdcc_g_recovery`, then start the
-Job with "Run now with different parameters":
+All notebooks read the same widgets (`catalog`, `schema`, `payment_day`, `cutoff_ids`, `window_days`)
+and write their tables to the selected schema. Run them in order: each one uses the tables of the
+previous ones.
+
+### Q1: sources and keys (`02_profile_sources`)
+
+Needs notebook 01. Profiles all nine sources (rows, rejected rows, replays, versions, conflicts,
+distinct keys with and without the system prefix), measures two joins before and after
+(payment to bank, posting to payment) and shows why `merchant_campaigns` and
+`terminal_service_tickets` are excluded. Every count is compared with the validator's
+`source_profile.csv`.
+
+### Q2: expected, settled and outstanding (`03_clean_snapshots`, `04_reconstruct_payments`)
+
+Notebook 03 builds one snapshot per source and cutoff and compares it with the validator's
+`cutoff_profile.csv`. Notebook 04 rebuilds every payment at C1 and C2, publishes
+`reconciliation` and traces one payment through both snapshots. Set `trace_payment_key`
+(for example `GW01|000000674`) to trace another payment; empty picks one automatically.
+
+### Q3: exceptions and sign-off (`05_exceptions_and_signoff`)
+
+Publishes `exception_queue` and `daily_close`, explains every change between C1 and C2 with
+the source rows behind it, and lists the cases still open at C2 in the seven-day window.
+Set `trace_case_key` to follow another case. Keep `fail_after = none` outside the Q5 exercise.
+
+### Q4: benchmarks (`06_Benchmarks`)
+
+Needs notebooks 01 to 05 with both cutoffs published. Compares CSV, plain Parquet and
+date-partitioned Parquet on the same daily close query for D at C2, and the on-demand
+seven-day trace with the stored trace `q3_c2_investigation`. Each configuration gets a
+warm-up and repeated timed runs; the notebook checks that all designs return the same rows
+and reports the runs, medians, input sizes, cache conditions and query plans. Record the
+compute and environment version in the `compute_notes` widget. Layout copies are written to
+`landing/benchmarks/daily_close/` for each run, outside the timed queries.
+
+### Q5: failure, repair and rerun (Job + `07_recovery_check`)
+
+Copy the landing files into two new schemas, `bdcc_g_clean` and `bdcc_g_recovery`, then start
+the Job with "Run now with different parameters":
 
 | Run | Parameters | Expected result |
 |---|---|---|
 | Clean | `schema=bdcc_g_clean`, `cutoff_ids=C1,C2`, `fail_after=none` | Reference run, all tasks succeed |
 | A | `schema=bdcc_g_recovery`, `cutoff_ids=C1` | C1 published |
-| B | `schema=bdcc_g_recovery`, `cutoff_ids=C2`, `fail_after=exception_queue` | Task 05 fails after `exception_queue` commits C2, before `daily_close` (partial publication) |
+| B | `schema=bdcc_g_recovery`, `cutoff_ids=C2`, `fail_after=exception_queue` | Task 05 fails after `exception_queue` commits C2 and before `daily_close` (partial publication) |
 | Repair of B | Repair run, no parameter changes | Task 05 finds the marker of this run and publishes `daily_close` for C2 |
 | Rerun | `schema=bdcc_g_recovery`, `fail_after=none` | Same results again |
 
 After the repair and again after the rerun, run `07_recovery_check` with
 `test_schema=bdcc_g_recovery`, `clean_schema=bdcc_g_clean` and `stage=after_repair` or
-`stage=after_rerun`. It checks row counts, duplicates on each table's grain, `EXCEPT ALL` in both
-directions, the C1 fingerprint and the Delta history, and stores the result in
+`stage=after_rerun`. It checks row counts, duplicates on each table's grain, `EXCEPT ALL` in
+both directions, the C1 fingerprint and the Delta history, and stores the result in
 `bdcc_g_recovery.q5_recovery_check`.
-
-## Task 4 benchmarks
-
-Use [06_Benchmarks.ipynb](06_Benchmarks.ipynb) for both the daily close storage
-comparison and the seven-day unresolved-case trace benchmark.
-
-Run notebooks 01–05 with both cutoffs published and the seven-day window
-selected in notebooks 04 and 05. For a development benchmark, run notebook
-06 with the same catalog, `bdcc_g_dev` schema, and payment day. Record the
-Databricks compute and environment version in the `compute_notes` widget.
-
-Notebook 06 checks all three daily layouts against the published Daily Close
-and checks that both historical designs return identical case rows. It reports
-individual timings, medians, input sizes, cache conditions, and query plans.
-Daily layout copies are written to a new folder under
-`landing/benchmarks/daily_close/` for each run. Their creation and the refresh
-of the saved trace are outside the timed queries. Use notebook 05's query
-profile for the trace refresh time if it is unavailable in the commit metrics.
