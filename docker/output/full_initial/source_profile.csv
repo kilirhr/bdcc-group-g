@@ -1,0 +1,9 @@
+source_table,grain_key,version_column,delivered,rejected,replays,distinct_facts,distinct_keys,distinct_bare_keys,multi_version_keys,max_version,conflict_groups,conflict_rows,deliveries,mismatched_deliveries,unknown_delivery_rows
+gateway_requests,gateway_system+gateway_reference,,2524750,0,24750,2500000,2500000,500000,0,1,0,0,155,0,0
+processor_events,processor_system+event_id,version,5233417,19325,21886,5192206,5172902,1266556,9689,2,9615,19230,160,0,0
+refund_events,processor_system+refund_id,version,506570,0,2447,504123,288055,228828,216068,2,0,0,160,0,0
+settlement_lines,provider_system+posting_id,version,2892888,0,27712,2865176,2865176,949303,0,1,0,0,180,0,0
+reference_mappings,mapping_system+mapping_id,version,5010921,0,30120,4980801,4980801,1000000,0,1,0,0,160,0,0
+terminal_assignments,terminal_system+assignment_id,,10000,0,0,10000,10000,2000,0,1,0,0,5,0,0
+merchant_campaigns,merchant_system+campaign_id,,3750,0,0,3750,3750,750,0,1,0,0,5,0,0
+terminal_service_tickets,terminal_system+ticket_id,,30000,0,0,30000,30000,6000,0,1,0,0,5,0,0
