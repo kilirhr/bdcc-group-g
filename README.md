@@ -28,7 +28,7 @@ groups at both cutoffs. The reasons, numbers and traces are in the project repor
 
 | Path | Content |
 |---|---|
-| `docker/` | Source validator (`validator.py`), `Dockerfile`, its own README and the validator output per run (`output/<run>/`) |
+| `docker/` | Source validator (`validate_sources.py`), `Dockerfile`, `run.sh`, its own README and the validator output per run (`output/<run>/`) |
 | `01_land_raw.ipynb` | Land the CSVs, check every row and delivery, compare with the validator |
 | `02_profile_sources.ipynb` | Q1: source profile, key scope, join cardinality, source exclusion |
 | `03_clean_snapshots.ipynb` | Snapshot of each source per cutoff: replays, versions, conflicts |
@@ -52,19 +52,28 @@ groups at both cutoffs. The reasons, numbers and traces are in the project repor
 From the repository root (details in [docker/README.md](docker/README.md)):
 
 ```bash
-docker build -t bdcc-g-validator:dev docker
-mkdir -p docker/output/dev_initial
-docker run --rm \
-  --user "$(id -u):$(id -g)" \
-  -e VALIDATOR_IMAGE_ID="$(docker image inspect bdcc-g-validator:dev --format '{{.Id}}')" \
-  -v "$PWD/Data/development_G:/input:ro" \
-  -v "$PWD/docker/output/dev_initial:/output" \
-  bdcc-g-validator:dev --input /input --output /output --payment-day 2026-01-31
+docker build -t bdcc-validator:group-g docker
+bash docker/run.sh Data/development_G dev_check
+bash docker/run.sh <path-to>/full_G full_check
 ```
 
-The release is mounted read-only. The run writes `run_record.json` (image ID, SHA-256 of every
-input file, delivery gate, row checks), `source_profile.csv` and `cutoff_profile.csv`.
-For the full release, mount `full_G` instead and write to `docker/output/full_initial`.
+`run.sh` does not build the image, so the build comes first. The arguments are
+`bash docker/run.sh <release-folder> <run-name> [payment-day]`, and the payment day defaults to
+`2026-01-31`. The release is mounted read-only.
+
+A run writes `run_record.json` (gate, image ID, size and SHA-256 of every input file, row checks)
+and six CSVs to `docker/output/<run-name>/`: `source_profile.csv`, `cutoff_profile.csv`,
+`deliveries.csv`, `rejected.csv`, `replays.csv` and `conflicts.csv`.
+
+The runs behind the report are already in the repository: `docker/output/dev_initial` for
+`development_G` and `docker/output/full_initial` for `full_G`, both with gate PASS. A run name
+can be used only once, so a new run needs a new name, such as `dev_check` above. Its
+`source_profile.csv` and `cutoff_profile.csv` are identical to the committed ones:
+
+```bash
+diff docker/output/dev_check/source_profile.csv docker/output/dev_initial/source_profile.csv
+diff docker/output/dev_check/cutoff_profile.csv docker/output/dev_initial/cutoff_profile.csv
+```
 
 ### 2. Upload to Databricks
 
@@ -75,11 +84,11 @@ upload folders, then stop with "Missing in ..." until the files are there. Uploa
 ```
 /Volumes/workspace/<schema>/landing/
 ├── <release>/                    the nine CSVs
-└── validator/<validator_run>/    the three validator output files
+└── validator/<validator_run>/    the validator output (run_record.json and six CSVs)
 ```
 
 Use copies of the same files that the validator read: notebook 01 compares the file sizes with
-`run_record.json`.
+`run_record.json`. The folder name under `validator/` is the value of the widget `validator_run`.
 
 ### 3. Run the notebooks or the Job
 
@@ -96,9 +105,9 @@ Run `01` to `05` in order with these widgets, then `06` for the benchmarks:
 
 Or run the Job defined in `job/bdcc_g_close_job.json`. To recreate it in another workspace,
 change the notebook paths to your own folder and create it with the Databricks CLI
-(`databricks jobs create --json @job/bdcc_g_close_job.json`) or build the five tasks in the UI. Every task receives the job parameters,
-which have the same names as the widgets. Retries and serverless auto-optimisation are off, so
-a failed task stays visible until it is repaired.
+(`databricks jobs create --json @job/bdcc_g_close_job.json`) or build the five tasks in the UI.
+Every task receives the job parameters, which have the same names as the widgets. Retries and
+serverless auto-optimisation are off, so a failed task stays visible until it is repaired.
 
 All output tables are Delta tables partitioned by `cutoff_id`. Each run replaces only the cutoffs
 in `cutoff_ids` (`INSERT INTO ... REPLACE WHERE`), so rerunning C2 never duplicates rows and
@@ -116,17 +125,17 @@ Amounts are integer minor units. EUR and GBP are never added together.
 
 ## Notes per question
 
-All notebooks read the same widgets (`catalog`, `schema`, `payment_day`, `cutoff_ids`, `window_days`)
-and write their tables to the selected schema. Run them in order: each one uses the tables of the
-previous ones.
+All notebooks read `catalog` and `schema` and write their tables to the selected schema. Each
+notebook also reads the widgets from the table above that it needs, so set the same values
+everywhere. Run the notebooks in order: each one uses the tables of the previous ones.
 
 ### Q1: sources and keys (`02_profile_sources`)
 
-Needs notebook 01. Profiles all nine sources (rows, rejected rows, replays, versions, conflicts,
+Needs notebook 01. Profiles the eight sources (rows, rejected rows, replays, versions, conflicts,
 distinct keys with and without the system prefix), measures two joins before and after
 (payment to bank, posting to payment) and shows why `merchant_campaigns` and
 `terminal_service_tickets` are excluded. Every count is compared with the validator's
-`source_profile.csv`.
+`source_profile.csv`. The ninth file, the delivery manifest, is checked in notebook 01.
 
 ### Q2: expected, settled and outstanding (`03_clean_snapshots`, `04_reconstruct_payments`)
 
