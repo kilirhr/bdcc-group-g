@@ -1,0 +1,17 @@
+cutoff_id,cutoff_utc,source_table,delivered_by_cutoff,rejected,not_yet_effective,replays,superseded_versions,quarantined_rows,quarantined_keys,current_facts
+C1,2026-02-01T08:00:00Z,gateway_requests,2524750,0,0,24750,0,0,0,2500000
+C2,2026-02-02T08:00:00Z,gateway_requests,2524750,0,0,24750,0,0,0,2500000
+C1,2026-02-01T08:00:00Z,processor_events,5223728,19325,0,21886,0,19230,9615,5163287
+C2,2026-02-02T08:00:00Z,processor_events,5233417,19325,0,21886,9689,19230,9615,5163287
+C1,2026-02-01T08:00:00Z,refund_events,409136,0,0,1321,119760,0,0,288055
+C2,2026-02-02T08:00:00Z,refund_events,506570,0,0,2447,216068,0,0,288055
+C1,2026-02-01T08:00:00Z,settlement_lines,2672276,0,0,25597,0,0,0,2646679
+C2,2026-02-02T08:00:00Z,settlement_lines,2868677,0,0,27490,0,0,0,2841187
+C1,2026-02-01T08:00:00Z,reference_mappings,4987164,0,0,30120,0,0,0,4957044
+C2,2026-02-02T08:00:00Z,reference_mappings,5010921,0,0,30120,0,0,0,4980801
+C1,2026-02-01T08:00:00Z,terminal_assignments,10000,0,0,0,0,0,0,10000
+C2,2026-02-02T08:00:00Z,terminal_assignments,10000,0,0,0,0,0,0,10000
+C1,2026-02-01T08:00:00Z,merchant_campaigns,3750,0,0,0,0,0,0,3750
+C2,2026-02-02T08:00:00Z,merchant_campaigns,3750,0,0,0,0,0,0,3750
+C1,2026-02-01T08:00:00Z,terminal_service_tickets,30000,0,0,0,0,0,0,30000
+C2,2026-02-02T08:00:00Z,terminal_service_tickets,30000,0,0,0,0,0,0,30000

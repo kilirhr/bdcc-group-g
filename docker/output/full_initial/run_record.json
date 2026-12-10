@@ -1,0 +1,412 @@
+{
+  "status": "complete",
+  "gate": "PASS",
+  "validator_version": "g-1.0",
+  "run": "full_initial",
+  "input_dir": "/input",
+  "inputs": {
+    "delivery_manifests.csv": {
+      "sha256": "9db2ad0868496e76c8b4f27cd1187efed04dbc33a9cadae71c634b4f2a1fac4c",
+      "bytes": 117387
+    },
+    "gateway_requests.csv": {
+      "sha256": "daa7ca0eaf1bb42610f3c5f1499506d4ec521a5e99756bc61252aa2f2f16c12d",
+      "bytes": 530549649
+    },
+    "processor_events.csv": {
+      "sha256": "97e76213700c4f29e0dbdbeca0ed4588ae8f9e896a92893ff9fc5ae9c2b6abb4",
+      "bytes": 851346993
+    },
+    "refund_events.csv": {
+      "sha256": "9533f54204f8ada301693441732faa5b8c63a274c7a536388cdef587078990f6",
+      "bytes": 73227377
+    },
+    "settlement_lines.csv": {
+      "sha256": "ce1d6bc7e30469e0627119ba0c7df92a10a6d1ced92364c9fca00650e371c757",
+      "bytes": 448633394
+    },
+    "reference_mappings.csv": {
+      "sha256": "05897795d45ccd393843c5d3f4eb420de9d9b122f8e761e76e5c46c784eef418",
+      "bytes": 726583679
+    },
+    "terminal_assignments.csv": {
+      "sha256": "e73afc639050462832fa166de5711af793d3b55c47b06b1b56f0d8cd2dc66e6f",
+      "bytes": 1560130
+    },
+    "merchant_campaigns.csv": {
+      "sha256": "4698bc95e26d955734272f1d57ed42fe28a98a2807a01adb063ad570f13540c3",
+      "bytes": 497367
+    },
+    "terminal_service_tickets.csv": {
+      "sha256": "cc627eea20894225567d789662b359dc0c0f8c6b2c2360f44fa816bcaedd7199",
+      "bytes": 4870123
+    }
+  },
+  "manifest": {
+    "deliveries": 830,
+    "rejected": 0
+  },
+  "cutoffs": {
+    "C1": "2026-02-01T08:00:00Z",
+    "C2": "2026-02-02T08:00:00Z"
+  },
+  "counts": {
+    "gateway_requests": {
+      "delivered": 2524750,
+      "rejected": 0,
+      "replays": 24750,
+      "distinct_facts": 2500000,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 2500000,
+      "distinct_bare_keys": 500000,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 155,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "processor_events": {
+      "delivered": 5233417,
+      "rejected": 19325,
+      "replays": 21886,
+      "distinct_facts": 5192206,
+      "conflict_groups": 9615,
+      "conflict_rows": 19230,
+      "distinct_keys": 5172902,
+      "distinct_bare_keys": 1266556,
+      "multi_version_keys": 9689,
+      "max_version": 2,
+      "deliveries": 160,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "refund_events": {
+      "delivered": 506570,
+      "rejected": 0,
+      "replays": 2447,
+      "distinct_facts": 504123,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 288055,
+      "distinct_bare_keys": 228828,
+      "multi_version_keys": 216068,
+      "max_version": 2,
+      "deliveries": 160,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "settlement_lines": {
+      "delivered": 2892888,
+      "rejected": 0,
+      "replays": 27712,
+      "distinct_facts": 2865176,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 2865176,
+      "distinct_bare_keys": 949303,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 180,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "reference_mappings": {
+      "delivered": 5010921,
+      "rejected": 0,
+      "replays": 30120,
+      "distinct_facts": 4980801,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 4980801,
+      "distinct_bare_keys": 1000000,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 160,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "terminal_assignments": {
+      "delivered": 10000,
+      "rejected": 0,
+      "replays": 0,
+      "distinct_facts": 10000,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 10000,
+      "distinct_bare_keys": 2000,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 5,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "merchant_campaigns": {
+      "delivered": 3750,
+      "rejected": 0,
+      "replays": 0,
+      "distinct_facts": 3750,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 3750,
+      "distinct_bare_keys": 750,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 5,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    },
+    "terminal_service_tickets": {
+      "delivered": 30000,
+      "rejected": 0,
+      "replays": 0,
+      "distinct_facts": 30000,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "distinct_keys": 30000,
+      "distinct_bare_keys": 6000,
+      "multi_version_keys": 0,
+      "max_version": 1,
+      "deliveries": 5,
+      "mismatched_deliveries": 0,
+      "unknown_delivery_rows": 0
+    }
+  },
+  "rejection_reasons": {
+    "gateway_requests": {},
+    "processor_events": {
+      "invalid_amount": 9564,
+      "invalid_timestamp": 9761
+    },
+    "refund_events": {},
+    "settlement_lines": {},
+    "reference_mappings": {},
+    "terminal_assignments": {},
+    "merchant_campaigns": {},
+    "terminal_service_tickets": {}
+  },
+  "cutoff_counts": [
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "gateway_requests",
+      "delivered_by_cutoff": 2524750,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 24750,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 2500000
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "gateway_requests",
+      "delivered_by_cutoff": 2524750,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 24750,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 2500000
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "processor_events",
+      "delivered_by_cutoff": 5223728,
+      "rejected": 19325,
+      "not_yet_effective": 0,
+      "replays": 21886,
+      "superseded_versions": 0,
+      "quarantined_rows": 19230,
+      "quarantined_keys": 9615,
+      "current_facts": 5163287
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "processor_events",
+      "delivered_by_cutoff": 5233417,
+      "rejected": 19325,
+      "not_yet_effective": 0,
+      "replays": 21886,
+      "superseded_versions": 9689,
+      "quarantined_rows": 19230,
+      "quarantined_keys": 9615,
+      "current_facts": 5163287
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "refund_events",
+      "delivered_by_cutoff": 409136,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 1321,
+      "superseded_versions": 119760,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 288055
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "refund_events",
+      "delivered_by_cutoff": 506570,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 2447,
+      "superseded_versions": 216068,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 288055
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "settlement_lines",
+      "delivered_by_cutoff": 2672276,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 25597,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 2646679
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "settlement_lines",
+      "delivered_by_cutoff": 2868677,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 27490,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 2841187
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "reference_mappings",
+      "delivered_by_cutoff": 4987164,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 30120,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 4957044
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "reference_mappings",
+      "delivered_by_cutoff": 5010921,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 30120,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 4980801
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "terminal_assignments",
+      "delivered_by_cutoff": 10000,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 10000
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "terminal_assignments",
+      "delivered_by_cutoff": 10000,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 10000
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "merchant_campaigns",
+      "delivered_by_cutoff": 3750,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 3750
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "merchant_campaigns",
+      "delivered_by_cutoff": 3750,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 3750
+    },
+    {
+      "cutoff_id": "C1",
+      "cutoff_utc": "2026-02-01T08:00:00Z",
+      "source_table": "terminal_service_tickets",
+      "delivered_by_cutoff": 30000,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 30000
+    },
+    {
+      "cutoff_id": "C2",
+      "cutoff_utc": "2026-02-02T08:00:00Z",
+      "source_table": "terminal_service_tickets",
+      "delivered_by_cutoff": 30000,
+      "rejected": 0,
+      "not_yet_effective": 0,
+      "replays": 0,
+      "superseded_versions": 0,
+      "quarantined_rows": 0,
+      "quarantined_keys": 0,
+      "current_facts": 30000
+    }
+  ],
+  "python": "3.12.16",
+  "platform": "aarch64",
+  "image_id": "sha256:eb85df0b7e63cc141432e29ba5d75dbf8055bd4c82d9ca13d772ee2ad0efdadb",
+  "program_sha256": "014dd2afd00b1f39aa63314ba9f59ac6a159b6f377b0ecf0ad7d3e7025ff2416",
+  "start_utc": "2026-11-20T21:29:50.269869+00:00",
+  "elapsed_seconds": 442.092,
+  "output_sha256": {
+    "conflicts.csv": "f46f3e2d5400d5ed96c195ff512dceb18a4d02d39a017f123caec031902559f7",
+    "cutoff_profile.csv": "008145de63a302db1b22fb2b206d6712042dc71b4f22fd8a6f744b753017f55d",
+    "deliveries.csv": "abb497635318360b0ba9197ace60d208091269b5b8c9b19b0beaca4200b03557",
+    "rejected.csv": "314f654b9401c83f4e095c4129cb0df735df8eb72d554bfa092fc7fa39bdb8c7",
+    "replays.csv": "c9cf4644bca607c9f9852af22f297454aede56ad8fc1e91e04a5afe331a67fa8",
+    "source_profile.csv": "b27725b978206a8920d3a162235d9b204af1857f450f18a6f9ed0c808e2b6671"
+  }
+}
